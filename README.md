@@ -96,6 +96,17 @@ Transitions are generally evaluated from the ground up (currentState upwards):
 
 -Allows input to raise events and update context accourdingly
 
+*Design descisions*
 
+The production of a hierarchical FSM rather than a single tiered FSM allows for prioritisation in terms of state occupations and transitioning for a monostate system and also avoids duplicate transition logic
+The presence of a basic StateContext global container also allows multiple states and components to access static and dynamic varies from a common location without having to worry about referncing so much proivded that the BaseState and StateManager initialise the statecontext and assign it appropriately and in the correct order. Thes two core features increase the HFSM's scalability and modularity for a varity of different functions outside of the example provided.
+
+*Limitations*
+
+While this system is solid at a small scale, it is not optimised for systems which require multiple active states at once, where the architecture here does not particularly support this and could lead to conflicting behaviour without further development to accomodate for a potential combat system, layered animations and so on. Additionally it is not designed with parallel processing in mind, hence the above. The transitions themselves are also more dependent on code based triggers rather than data based ones.
+
+*Potential Improvements and Further Expansion*
+
+Additional functionality that could be added to this basic structure in the future may include layering of multiple FSM's for overlapping state dependent systems such as both movement and combat, integration of Unity's animator to work in tandem with the FSM, as well as data driven transtions over hardcoded ones.
 
 
